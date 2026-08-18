@@ -4,6 +4,8 @@ import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { Dashboard } from './pages/Dashboard';
 import { Files } from './pages/Files';
+import { Providers } from './pages/Providers';
+import { Trash } from './pages/Trash';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { useAuthStore } from './store/auth.store';
 
@@ -30,6 +32,30 @@ function App() {
           element={
             <ProtectedRoute>
               <Files />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/providers"
+          element={
+            <ProtectedRoute>
+              <Providers />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/storage"
+          element={
+            <ProtectedRoute>
+              <Providers />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trash"
+          element={
+            <ProtectedRoute>
+              <Trash />
             </ProtectedRoute>
           }
         />

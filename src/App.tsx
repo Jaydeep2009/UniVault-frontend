@@ -2,10 +2,12 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
+import { GoogleCallback } from './pages/GoogleCallback';
 import { Dashboard } from './pages/Dashboard';
 import { Files } from './pages/Files';
 import { Providers } from './pages/Providers';
 import { Trash } from './pages/Trash';
+import { Activity } from './pages/Activity';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { useAuthStore } from './store/auth.store';
 
@@ -19,6 +21,7 @@ function App() {
         <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/auth/google/callback" element={<GoogleCallback />} />
         <Route
           path="/dashboard"
           element={
@@ -56,6 +59,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Trash />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/activity"
+          element={
+            <ProtectedRoute>
+              <Activity />
             </ProtectedRoute>
           }
         />
